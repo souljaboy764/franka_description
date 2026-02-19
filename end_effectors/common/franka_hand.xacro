@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="hand">
   <!-- safety_distance: Minimum safety distance in [m] by which the collision volumes are expanded and which is enforced during robot motions -->
-  <xacro:macro name="franka_hand" params="connected_to:='' arm_id ee_id ee_inertials rpy:='0 0 0' xyz:='0 0 0' tcp_xyz:='0 0 0.1034' tcp_rpy:='0 0 0' safety_distance:=0 gazebo:=false description_pkg:=franka_description with_sc:=false">
+  <xacro:macro name="franka_hand" params="connected_to:='' arm_id ee_id ee_inertials rpy:='0 0 0' xyz:='0 0 0' tcp_xyz:='0 0 0.209045' tcp_rpy:='0 0 0' safety_distance:=0 gazebo:=false description_pkg:=franka_description with_sc:=false">
     <xacro:unless value="${connected_to == ''}">
       <joint name="${arm_id}_hand_joint" type="fixed">
         <parent link="${connected_to}" />
@@ -26,36 +26,26 @@
     </joint>
     <link name="${arm_id}_leftfinger">
       <visual name="${arm_id}_leftfinger_visual">
+        <origin xyz="0 0.04021 0.0247" rpy="${pi} -${pi/2} 0" />
         <geometry>
-          <mesh filename="package://${description_pkg}/meshes/robot_ee/${ee_id}/visual/finger.dae" />
+          <mesh filename="package://${description_pkg}/meshes/robot_ee/${ee_id}/visual/finray_finger.stl" scale="0.001 0.001 0.001"/>
         </geometry>
+        <material name="grey">
+          <color rgba="0.5 0.5 0.5 1"/>
+        </material>
       </visual>
       <!-- screw mount -->
       <collision>
-        <origin xyz="0 18.5e-3 11e-3" rpy="0 0 0" />
+        <origin xyz="0 15.5e-3 11.5e-3" rpy="0 0 0" />
         <geometry>
-          <box size="22e-3 15e-3 20e-3" />
+          <box size="24e-3 20e-3 15e-3" />
         </geometry>
       </collision>
-      <!-- cartriage sledge -->
+      <!-- finger -->
       <collision>
-        <origin xyz="0 6.8e-3 2.2e-3" rpy="0 0 0" />
+        <origin xyz="0 20.25e-3 0.0855" rpy="0 0 0" />
         <geometry>
-          <box size="22e-3 8.8e-3 3.8e-3" />
-        </geometry>
-      </collision>
-      <!-- diagonal finger -->
-      <collision>
-        <origin xyz="0 15.9e-3 28.35e-3" rpy="${pi/6} 0 0" />
-        <geometry>
-          <box size="17.5e-3 7e-3 23.5e-3" />
-        </geometry>
-      </collision>
-      <!-- rubber tip with which to grasp -->
-      <collision>
-        <origin xyz="0 7.58e-3 45.25e-3" rpy="0 0 0" />
-        <geometry>
-          <box size="17.5e-3 15.2e-3 18.5e-3" />
+          <box size="38e-3 40.5e-3 0.133" />
         </geometry>
       </collision>
       <xacro:if value="${gazebo}">
@@ -64,37 +54,26 @@
     </link>
     <link name="${arm_id}_rightfinger">
       <visual name="${arm_id}_rightfinger_visual">
-        <origin xyz="0 0 0" rpy="0 0 ${pi}" />
+        <origin xyz="0 -0.04021 0.0247" rpy="${pi} -${pi/2} ${pi}" />
         <geometry>
-          <mesh filename="package://${description_pkg}/meshes/robot_ee/${ee_id}/visual/finger.dae" />
+          <mesh filename="package://${description_pkg}/meshes/robot_ee/${ee_id}/visual/finray_finger.stl" scale="0.001 0.001 0.001"/>
         </geometry>
+        <material name="grey">
+          <color rgba="0.5 0.5 0.5 1"/>
+        </material>
       </visual>
       <!-- screw mount -->
       <collision>
-        <origin xyz="0 -18.5e-3 11e-3" rpy="0 0 0" />
+        <origin xyz="0 -15.5e-3 11.5e-3" rpy="0 0 0" />
         <geometry>
-          <box size="22e-3 15e-3 20e-3" />
+          <box size="24e-3 20e-3 15e-3" />
         </geometry>
       </collision>
-      <!-- cartriage sledge -->
+      <!-- finger -->
       <collision>
-        <origin xyz="0 -6.8e-3 2.2e-3" rpy="0 0 0" />
+        <origin xyz="0 -20.25e-3 0.0855" rpy="0 0 0" />
         <geometry>
-          <box size="22e-3 8.8e-3 3.8e-3" />
-        </geometry>
-      </collision>
-      <!-- diagonal finger -->
-      <collision>
-        <origin xyz="0 -15.9e-3 28.35e-3" rpy="${-pi/6} 0 0" />
-        <geometry>
-          <box size="17.5e-3 7e-3 23.5e-3" />
-        </geometry>
-      </collision>
-      <!-- rubber tip with which to grasp -->
-      <collision>
-        <origin xyz="0 -7.58e-3 45.25e-3" rpy="0 0 0" />
-        <geometry>
-          <box size="17.5e-3 15.2e-3 18.5e-3" />
+          <box size="38e-3 40.5e-3 0.133" />
         </geometry>
       </collision>
       <xacro:if value="${gazebo}">

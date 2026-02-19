@@ -23,7 +23,7 @@
   <xacro:arg name="xyz" default="0 0 0" />
 
   <!-- Should a fake hardware be used? -->
-  <xacro:arg name="tcp_xyz" default="0 0 0.1034" />
+  <xacro:arg name="tcp_xyz" default="0 0 0.209045" />
 
   <!-- Should fake sensors be used? -->
   <xacro:arg name="tcp_rpy" default="0 0 0" />
