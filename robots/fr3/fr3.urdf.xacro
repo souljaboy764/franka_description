@@ -13,6 +13,15 @@
   <!-- Don't print a prefix for joints, visuals, and links? -->
   <xacro:arg name="no_prefix" default="false"/>
 
+  <!-- xyz offset from base -->
+  <xacro:arg name="xyz" default="0 0 0"/>
+
+  <!-- rpy offset from base -->
+  <xacro:arg name="rpy" default="0 0 0"/>
+
+  <!-- Prefix for joints, visuals, and links? -->
+  <xacro:arg name="arm_prefix" default=""/>
+
   <!-- Should an end-effector be mounted at the flange?" -->
   <xacro:arg name="hand" default="true" />
 
@@ -58,7 +67,9 @@
                       fake_sensor_commands="$(arg fake_sensor_commands)"
                       gazebo_effort="$(arg gazebo_effort)"
                       no_prefix="$(arg no_prefix)"
-                      arm_prefix= ""
+                      arm_prefix= "$(arg arm_prefix)"
+                      xyz= "$(arg xyz)"
+                      rpy= "$(arg rpy)"
                       connected_to= "base">
   </xacro:franka_robot>
 
